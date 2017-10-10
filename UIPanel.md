@@ -33,16 +33,35 @@ Hereda de ->
 
 `Transicion` -> Transicion del panel
 
+`Estado` -> Estado visual del panel
+
+`KeyEscape` -> Tecla de escape del panel
 
 ---
 
 ## Variables
 
-Controla el Tween
+
 ```C#
-[NonSerialized] private readonly TweenRunner<FloatTween> tweenRun
-``` 
+[NonSerialized] private readonly TweenRunner<FloatTween> tweenRun; // Controla el Tween
+private CanvasGroup canvasGroup; // Canvas group del panel
+private Estado estadoInicial = Estado.Ocultado; // Estado inicial del panel
+private Estado estadoActual = Estado.Ocultado; // Estado actual del panel
+```
 
 ---
 
-## Metodos Privados
+## Inicializadores
+
+```C#
+protected virtual void Awake() // Cargador de UIPanel
+protected virtual void Start() // Inicializador de UIPanel
+```
+
+## Interno
+
+```C#
+protected UIPanel() // Llamada por Unity antes de la deserializacion, no debe ser llamado.
+protected virtual void AplicarEstadoInicial(Estado estado) // Aplica el estado inicial
+protected void SetAlphaCanvas(float alpha) // Selecciona el alpha del canvas group
+```
