@@ -2,6 +2,8 @@
 
 UIPanel es un controlador del panel de la UI. Con el se puede organizar dentro varios grupos de controladores. Hace la función de control maestro para cada sección de la GUI.
 
+Situado en **Scripts/Panel**
+
 ---
 
 Este control tiene referencias ->
