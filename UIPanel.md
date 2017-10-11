@@ -4,6 +4,7 @@ UIPanel es un controlador del panel de la UI. Con el se puede organizar dentro v
 
 Situado en **Scripts/Panel**
 
+<p align="center"><img src="https://github.com/MOON-TYPE/MGUI/blob/master/res/img/PanelconOdin.gif?raw=true"></p>
 ---
 
 Este control tiene referencias ->
