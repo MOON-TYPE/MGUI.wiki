@@ -47,6 +47,18 @@ Hereda de ->
 private CanvasGroup canvasGroup; // Canvas group del panel
 private Estado estadoInicial = Estado.Ocultado; // Estado inicial del panel
 private Estado estadoActual = Estado.Ocultado; // Estado actual del panel
+[SerializeField] private UIPanelID panelID = UIPanelID.Ninguno; // Id del panel
+[SerializeField] private int panelCustomID = 0; // Custom id del panel
+```
+
+---
+
+## Propiedades
+
+```C#
+public static int NextCustomIDLibre {get;} // Obtiene el siguiente ID custom no utilizado para un panel
+public UIPanelID ID {get; set;} // Obtiene o establece el id del panel
+public int CustomID {get; set;} // Obtiene o establece el id custom del panel
 ```
 
 ---
@@ -57,6 +69,16 @@ private Estado estadoActual = Estado.Ocultado; // Estado actual del panel
 protected virtual void Awake() // Cargador de UIPanel
 protected virtual void Start() // Inicializador de UIPanel
 ```
+
+---
+
+## API
+
+```C#
+public static List<UIPanel> GetPaneles() // Obtener todos los paneles de la escena (Incluyendo inactivos)
+```
+
+---
 
 ## Interno
 
