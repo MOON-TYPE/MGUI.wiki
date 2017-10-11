@@ -41,6 +41,7 @@ public RectTransform target; // Objetivo del arrastre
 ```C#
 private Canvas canvas; // Canvas de la escena
 private RectTransform canvasRectTransform; // Canvas del Rect Transform
+private Vector2 velocidad;{} // Velocidad actual del objeto
 ```
 
 ---
@@ -59,6 +60,15 @@ private RectTransform canvasRectTransform; // Canvas del Rect Transform
 
 ```C#
 protected override void Awake(){} // Cargador de UIDrag
+```
+
+---
+
+## API
+
+```C#
+public void StopMovimiento(){} // Detiene la inercia
+public override bool IsActive(){} // Determina si el objeto esta activo
 ```
 
 ---
