@@ -28,8 +28,44 @@ Hereda de ->
 
 ---
 
+## Variables Publicas
+
+```C#
+public RectTransform target; // Objetivo del arrastre
+```
+
+---
+
+## Variables Privadas
+
+```C#
+private Canvas canvas; // Canvas de la escena
+private RectTransform canvasRectTransform; // Canvas del Rect Transform
+```
+
+---
+
+## Eventos
+
+```C#
+[Serializable] public class BeginDragEvent : UnityEvent<BaseEventData> { }
+[Serializable] public class EndDragEvent : UnityEvent<BaseEventData> { }
+[Serializable] public class DragEvent : UnityEvent<BaseEventData> { }
+```
+
+---
+
 ## Inicializadores
 
 ```C#
 protected override void Awake(){} // Cargador de UIDrag
 ```
+
+---
+
+## Metodos Internos
+
+```C#
+protected override void OnTransformParentChanged(){} // Cuando se cambia el transform del padre
+```
+
