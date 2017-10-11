@@ -74,12 +74,23 @@ public bool IsFocus {get;} // Obtiene un valor que indica si esta instancia esta
 
 ---
 
+## Eventos
+
+```C#
+[Serializable] public class TransicionInitEvent : UnityEvent<UIPanel, EstadoPanel, bool> { }
+[Serializable] public class TransicionCompletadoEvent : UnityEvent<UIPanel, EstadoPanel> { }
+public TransicionInitEvent OnTransicionInit = new TransicionInitEvent(); // Cuando la transicion se inicial
+public TransicionCompletadoEvent OnTransicionCompletada = new TransicionCompletadoEvent(); // Cuando la transicion se termina
+```
+
+---
+
 ## Inicializadores
 
 ```C#
-protected virtual void Awake() // Cargador de UIPanel
-protected virtual void Start() // Inicializador de UIPanel
-protected virtual void OnValidate() // Cuando termina de carga el script o se cambia un valor en el inspector
+protected virtual void Awake(){} // Cargador de UIPanel
+protected virtual void Start(){} // Inicializador de UIPanel
+protected virtual void OnValidate(){} // Cuando termina de carga el script o se cambia un valor en el inspector
 ```
 
 ---
@@ -87,9 +98,12 @@ protected virtual void OnValidate() // Cuando termina de carga el script o se ca
 ## API
 
 ```C#
-public static List<UIPanel> GetPaneles() // Obtener todos los paneles de la escena (Incluyendo inactivos)
-public virtual void Ocultar() // Oculta el panel
-public virtual void Ocultar(bool instantaneo) // Oculta el panel
+public static List<UIPanel> GetPaneles(){} // Obtener todos los paneles de la escena (Incluyendo inactivos)
+public virtual void Mostrar(){} // Muestra el panel
+public virtual void Mostrar(bool instantaneo){} // Muestra el panel
+public virtual void Ocultar(){} // Oculta el panel
+public virtual void Ocultar(bool instantaneo){} // Oculta el panel
+public void InitAlphaTween(float value, float duracion, bool ignorarTimeScale){} // Inicia el tween del alpha
 ```
 
 ---
@@ -101,6 +115,7 @@ protected UIPanel(){} // Llamada por Unity antes de la deserializacion, no debe 
 protected virtual void AplicarEstadoInicial(EstadoPanel estado){} // Aplica el estado inicial
 protected void SetAlphaCanvas(float alpha){} // Selecciona el alpha del canvas group
 protected virtual void TransicionNuevoEstado(EstadoPanel estado, bool instantaneo){} // Cambia el estado con una transicion
+protected virtual void OnTweenCompletado(){} // Cuando el tween se completa
 ```
 
 ---
@@ -108,5 +123,5 @@ protected virtual void TransicionNuevoEstado(EstadoPanel estado, bool instantane
 ## Funcionalidad
 
 ```C#
-public static int SortIDPanel(UIPanel panel, UIPanel panelSiguiente) // Ordena por id
+public static int SortIDPanel(UIPanel panel, UIPanel panelSiguiente){} // Ordena por id
 ```
