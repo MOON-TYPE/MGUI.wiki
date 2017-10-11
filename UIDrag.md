@@ -49,8 +49,8 @@ private Vector2 velocidad;{} // Velocidad actual del objeto
 ## Eventos
 
 ```C#
-[Serializable] public class BeginDragEvent : UnityEvent<BaseEventData> { }
-[Serializable] public class EndDragEvent : UnityEvent<BaseEventData> { }
+[Serializable] public class DragInitEvent : UnityEvent<BaseEventData> { }
+[Serializable] public class DragCompletadoEvent : UnityEvent<BaseEventData> { }
 [Serializable] public class DragEvent : UnityEvent<BaseEventData> { }
 ```
 
