@@ -8,11 +8,9 @@ Este control tiene referencias ->
 
 ```
 using UnityEngine;
-using UnityEngine.UI;
 using UnityEngine.Events;
 using UnityEngine.EventSystems;
 using System;
-using System.Collections;
 using System.Collections.Generic;
 using MoonAntonio.Tweens;
 ```
