@@ -43,6 +43,7 @@ Hereda de ->
 
 ```C#
 protected bool isFocus = false;	// Determina si el panel tiene el foco
+protected static UIPanel focusPanel; // Foco del panel
 [NonSerialized] private readonly TweenRunner<FloatTween> tweenRun; // Controla el Tween
 private CanvasGroup canvasGroup; // Canvas group del panel
 private EstadoPanel estadoInicial = EstadoPanel.Ocultado; // Estado inicial del panel
@@ -104,6 +105,9 @@ public virtual void Mostrar(bool instantaneo){} // Muestra el panel
 public virtual void Ocultar(){} // Oculta el panel
 public virtual void Ocultar(bool instantaneo){} // Oculta el panel
 public void InitAlphaTween(float value, float duracion, bool ignorarTimeScale){} // Inicia el tween del alpha
+public virtual void Focus(){} // Da el foco al panel
+public void PanelAlFrente(){} // Coloca el panel al frente
+public virtual void Toggle(){} // Toggle del panel Mostrar/Ocultar
 ```
 
 ---
@@ -116,6 +120,9 @@ protected virtual void AplicarEstadoInicial(EstadoPanel estado){} // Aplica el e
 protected void SetAlphaCanvas(float alpha){} // Selecciona el alpha del canvas group
 protected virtual void TransicionNuevoEstado(EstadoPanel estado, bool instantaneo){} // Cambia el estado con una transicion
 protected virtual void OnTweenCompletado(){} // Cuando el tween se completa
+protected virtual bool IsActive(){} // Determina si el panel esta activo
+public virtual void OnSelect(BaseEventData eventData){} // Cuando se selecciona
+public virtual void OnPointerDown(PointerEventData eventData){} // Cuando se baja el puntero
 ```
 
 ---
@@ -124,4 +131,8 @@ protected virtual void OnTweenCompletado(){} // Cuando el tween se completa
 
 ```C#
 public static int SortIDPanel(UIPanel panel, UIPanel panelSiguiente){} // Ordena por id
+public static UIPanel GetPanel(UIPanelID id){} // Obtiene el panel con el ID dado
+public static UIPanel GetPanelByCustomID(int customId){} // Obtiene el panel con el custom ID proporcionado
+protected static void GetFocus(UIPanel panel){} // Obtiene el focus
+public static void FocusPanel(UIPanelID id){} // Foco en el panel con el ID dado
 ```
