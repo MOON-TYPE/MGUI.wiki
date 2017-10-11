@@ -97,10 +97,10 @@ public virtual void Ocultar(bool instantaneo) // Oculta el panel
 ## Interno
 
 ```C#
-protected UIPanel() // Llamada por Unity antes de la deserializacion, no debe ser llamado.
-protected virtual void AplicarEstadoInicial(EstadoPanel estado) // Aplica el estado inicial
-protected void SetAlphaCanvas(float alpha) // Selecciona el alpha del canvas group
-protected virtual void TransicionNuevoEstado(EstadoPanel estado, bool instantaneo) // Cambia el estado con una transicion
+protected UIPanel(){} // Llamada por Unity antes de la deserializacion, no debe ser llamado.
+protected virtual void AplicarEstadoInicial(EstadoPanel estado){} // Aplica el estado inicial
+protected void SetAlphaCanvas(float alpha){} // Selecciona el alpha del canvas group
+protected virtual void TransicionNuevoEstado(EstadoPanel estado, bool instantaneo){} // Cambia el estado con una transicion
 ```
 
 ---
