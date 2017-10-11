@@ -31,11 +31,11 @@ Hereda de ->
 
 ## Enums
 
-`Transicion` -> Transicion del panel
+`TransicionPanel` -> Transicion del panel
 
-`Estado` -> Estado visual del panel
+`EstadoPanel` -> Estado visual del panel
 
-`KeyEscape` -> Tecla de escape del panel
+`KeyEscapePanel` -> Tecla de escape del panel
 
 ---
 
@@ -44,12 +44,12 @@ Hereda de ->
 ```C#
 [NonSerialized] private readonly TweenRunner<FloatTween> tweenRun; // Controla el Tween
 private CanvasGroup canvasGroup; // Canvas group del panel
-private Estado estadoInicial = Estado.Ocultado; // Estado inicial del panel
-private Estado estadoActual = Estado.Ocultado; // Estado actual del panel
-[SerializeField] private KeyEscape keyEscape = KeyEscape.Ocultar; // Tecla de escape
+private EstadoPanel estadoInicial = EstadoPanel.Ocultado; // Estado inicial del panel
+private EstadoPanel estadoActual = EstadoPanel.Ocultado; // Estado actual del panel
+[SerializeField] private KeyEscapePanel keyEscape = KeyEscapePanel.Ocultar; // Tecla de escape
 [SerializeField] private UIPanelID panelID = UIPanelID.Ninguno; // Id del panel
 [SerializeField] private int panelCustomID = 0; // Custom id del panel
-[SerializeField] private Transicion transicion = Transicion.Instantanea; // Transicion del panel
+[SerializeField] private TransicionPanel transicion = TransicionPanel.Instantanea; // Transicion del panel
 [SerializeField] private TweenEasing tipoTransicion = TweenEasing.InOutQuint; // Tipo de transicion
 [SerializeField] private float duracionTransicion = 0.1f; // Duracion de la transicion del panel
 ```
@@ -62,7 +62,7 @@ private Estado estadoActual = Estado.Ocultado; // Estado actual del panel
 public static int NextCustomIDLibre {get;} // Obtiene el siguiente ID custom no utilizado para un panel
 public UIPanelID ID {get; set;} // Obtiene o establece el id del panel
 public int CustomID {get; set;} // Obtiene o establece el id custom del panel
-public KeyEscape EscapeKey {get; set;} // Obtiene o establece la tecla de escape
+public KeyEscapePanel KeyEscape {get; set;} // Obtiene o establece la tecla de escape
 ```
 
 ---
@@ -89,7 +89,7 @@ public static List<UIPanel> GetPaneles() // Obtener todos los paneles de la esce
 
 ```C#
 protected UIPanel() // Llamada por Unity antes de la deserializacion, no debe ser llamado.
-protected virtual void AplicarEstadoInicial(Estado estado) // Aplica el estado inicial
+protected virtual void AplicarEstadoInicial(EstadoPanel estado) // Aplica el estado inicial
 protected void SetAlphaCanvas(float alpha) // Selecciona el alpha del canvas group
 ```
 
