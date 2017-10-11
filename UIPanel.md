@@ -41,14 +41,17 @@ Hereda de ->
 
 ## Variables
 
-
 ```C#
 [NonSerialized] private readonly TweenRunner<FloatTween> tweenRun; // Controla el Tween
 private CanvasGroup canvasGroup; // Canvas group del panel
 private Estado estadoInicial = Estado.Ocultado; // Estado inicial del panel
 private Estado estadoActual = Estado.Ocultado; // Estado actual del panel
+[SerializeField] private KeyEscape keyEscape = KeyEscape.Ocultar; // Tecla de escape
 [SerializeField] private UIPanelID panelID = UIPanelID.Ninguno; // Id del panel
 [SerializeField] private int panelCustomID = 0; // Custom id del panel
+[SerializeField] private Transicion transicion = Transicion.Instantanea; // Transicion del panel
+[SerializeField] private TweenEasing tipoTransicion = TweenEasing.InOutQuint; // Tipo de transicion
+[SerializeField] private float duracionTransicion = 0.1f; // Duracion de la transicion del panel
 ```
 
 ---
@@ -59,6 +62,7 @@ private Estado estadoActual = Estado.Ocultado; // Estado actual del panel
 public static int NextCustomIDLibre {get;} // Obtiene el siguiente ID custom no utilizado para un panel
 public UIPanelID ID {get; set;} // Obtiene o establece el id del panel
 public int CustomID {get; set;} // Obtiene o establece el id custom del panel
+public KeyEscape EscapeKey {get; set;} // Obtiene o establece la tecla de escape
 ```
 
 ---
@@ -68,6 +72,7 @@ public int CustomID {get; set;} // Obtiene o establece el id custom del panel
 ```C#
 protected virtual void Awake() // Cargador de UIPanel
 protected virtual void Start() // Inicializador de UIPanel
+protected virtual void OnValidate() // Cuando termina de carga el script o se cambia un valor en el inspector
 ```
 
 ---
@@ -86,4 +91,12 @@ public static List<UIPanel> GetPaneles() // Obtener todos los paneles de la esce
 protected UIPanel() // Llamada por Unity antes de la deserializacion, no debe ser llamado.
 protected virtual void AplicarEstadoInicial(Estado estado) // Aplica el estado inicial
 protected void SetAlphaCanvas(float alpha) // Selecciona el alpha del canvas group
+```
+
+---
+
+## Funcionalidad
+
+```C#
+public static int SortIDPanel(UIPanel panel, UIPanel panelSiguiente) // Ordena por id
 ```
