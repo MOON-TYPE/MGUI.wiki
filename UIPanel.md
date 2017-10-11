@@ -71,6 +71,7 @@ public float DuracionTransicion {get; set;} // Obtiene o establece la duracion d
 public bool IsVisible {get;} // Obtiene un valor que indica si este panel es visible
 public bool IsOpen {get;} // Obtiene un valor que indica si este panel se esta mostrando
 public bool IsFocus {get;} // Obtiene un valor que indica si esta instancia esta enfocada
+public static UIPanel FocoPanel {get; set;} // Obtiene o establece el foco del panel
 ```
 
 ---
