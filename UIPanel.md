@@ -42,6 +42,7 @@ Hereda de ->
 ## Variables
 
 ```C#
+protected bool isFocus = false;	// Determina si el panel tiene el foco
 [NonSerialized] private readonly TweenRunner<FloatTween> tweenRun; // Controla el Tween
 private CanvasGroup canvasGroup; // Canvas group del panel
 private EstadoPanel estadoInicial = EstadoPanel.Ocultado; // Estado inicial del panel
@@ -63,6 +64,12 @@ public static int NextCustomIDLibre {get;} // Obtiene el siguiente ID custom no 
 public UIPanelID ID {get; set;} // Obtiene o establece el id del panel
 public int CustomID {get; set;} // Obtiene o establece el id custom del panel
 public KeyEscapePanel KeyEscape {get; set;} // Obtiene o establece la tecla de escape
+public TransicionPanel Transicion {get; set;} // Obtiene o establece la transicion
+public TweenEasing TipoTransicion {get; set;} // Obtiene o establece el tipo de transicion del panel
+public float DuracionTransicion {get; set;} // Obtiene o establece la duracion de la transicion
+public bool IsVisible {get;} // Obtiene un valor que indica si este panel es visible
+public bool IsOpen {get;} // Obtiene un valor que indica si este panel se esta mostrando
+public bool IsFocus {get;} // Obtiene un valor que indica si esta instancia esta enfocada
 ```
 
 ---
@@ -81,6 +88,8 @@ protected virtual void OnValidate() // Cuando termina de carga el script o se ca
 
 ```C#
 public static List<UIPanel> GetPaneles() // Obtener todos los paneles de la escena (Incluyendo inactivos)
+public virtual void Ocultar() // Oculta el panel
+public virtual void Ocultar(bool instantaneo) // Oculta el panel
 ```
 
 ---
@@ -91,6 +100,7 @@ public static List<UIPanel> GetPaneles() // Obtener todos los paneles de la esce
 protected UIPanel() // Llamada por Unity antes de la deserializacion, no debe ser llamado.
 protected virtual void AplicarEstadoInicial(EstadoPanel estado) // Aplica el estado inicial
 protected void SetAlphaCanvas(float alpha) // Selecciona el alpha del canvas group
+protected virtual void TransicionNuevoEstado(EstadoPanel estado, bool instantaneo) // Cambia el estado con una transicion
 ```
 
 ---
