@@ -32,6 +32,12 @@ Hereda de ->
 
 ```C#
 public RectTransform target; // Objetivo del arrastre
+public bool horizontal = true; // Se puede mover en horizontal
+public bool vertical = true; // Se puede mover en vertical
+public bool inercia = true; // Tiene incercia
+public bool isConstrainConCanvas = false; // Determina si se quiere constrain dentro del canvas
+public bool isConstrainDrag = true; // Determina si que quiere constrain cuando se arrastra
+public bool isConstrainInercia = true; // Determina si se quiere constrain con la inercia
 ```
 
 ---
@@ -41,7 +47,10 @@ public RectTransform target; // Objetivo del arrastre
 ```C#
 private Canvas canvas; // Canvas de la escena
 private RectTransform canvasRectTransform; // Canvas del Rect Transform
-private Vector2 velocidad;{} // Velocidad actual del objeto
+private Vector2 velocidad; // Velocidad actual del objeto
+private bool isDragging; // Determina si se esta arrastrando
+private Vector2 posicionPuntoInicial = Vector2.zero; // Posicion inicial
+private Vector2 posicionPuntoTarget = Vector2.zero; // Posicion del objetivo
 ```
 
 ---
@@ -69,6 +78,9 @@ protected override void Awake(){} // Cargador de UIDrag
 ```C#
 public void StopMovimiento(){} // Detiene la inercia
 public override bool IsActive(){} // Determina si el objeto esta activo
+public void OnBeginDrag(PointerEventData data){} // Cuando empieza el arrastre
+public void OnEndDrag(PointerEventData data){} // Cuando termina el arrastre
+public void OnDrag(PointerEventData data){} // Cuando se esta arrastrando
 ```
 
 ---
@@ -77,5 +89,6 @@ public override bool IsActive(){} // Determina si el objeto esta activo
 
 ```C#
 protected override void OnTransformParentChanged(){} // Cuando se cambia el transform del padre
+protected Vector2 ClampToCanvas(Vector2 Posicion){} // Clamps al canvas
 ```
 
