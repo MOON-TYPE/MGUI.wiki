@@ -35,6 +35,7 @@ public RectTransform target; // Objetivo del arrastre
 public bool horizontal = true; // Se puede mover en horizontal
 public bool vertical = true; // Se puede mover en vertical
 public bool inercia = true; // Tiene incercia
+private float dampeningRate = 9f; // Ratio de damp
 public bool isConstrainConCanvas = false; // Determina si se quiere constrain dentro del canvas
 public bool isConstrainDrag = true; // Determina si que quiere constrain cuando se arrastra
 public bool isConstrainInercia = true; // Determina si se quiere constrain con la inercia
@@ -73,6 +74,14 @@ protected override void Awake(){} // Cargador de UIDrag
 
 ---
 
+## Actualizadores
+
+```C#
+protected virtual void LateUpdate()// Actualizacion final de UIDrag
+```
+
+---
+
 ## API
 
 ```C#
@@ -89,6 +98,8 @@ public void OnDrag(PointerEventData data){} // Cuando se esta arrastrando
 
 ```C#
 protected override void OnTransformParentChanged(){} // Cuando se cambia el transform del padre
+protected Vector3 Dampen(ref Vector2 velocidad, float fuerza, float delta){} // Dampen
 protected Vector2 ClampToCanvas(Vector2 Posicion){} // Clamps al canvas
+protected Vector2 ClampToScreen(Vector2 posicion){} // Clamps a la pantalla
 ```
 
